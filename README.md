@@ -10,15 +10,17 @@ Users answer a short questionnaire about their smartphone habits (e.g., checking
 
 ---
 
-## 🧠 Models Used
+## 🧠 Models & Leak-Free Evaluation
 
-| Model | Train Accuracy | Test Accuracy |
-|-------|---------------|---------------|
-| Stacking Classifier | 100% | 94% |
-| CatBoost Classifier | 99.84% | 96.12% |
-| ExtraTrees Classifier | 99.84% | 100% |
+Measured across **501 behavioral survey records (18 features)** with stratified 80/20 splitting performed **before** training-fold oversampling and scaling (`python CODE/eval_clean.py`):
 
-> Models are pre-trained and stored as `.pkl` files in `CODE/model/`.
+| Model | Test Accuracy | F1 Score | ROC-AUC | 5-Fold Stratified CV |
+|-------|---------------|----------|---------|----------------------|
+| **ExtraTrees Classifier** | 83.17% | 73.85% | 0.928 | 80.82% ± 4.57% |
+| **RandomForest Classifier** | 83.17% | 74.63% | 0.935 | 80.83% ± 4.01% |
+| **GradientBoosting Classifier** | 85.15% | 78.87% | 0.936 | — |
+
+> **Leakage Fix:** `CODE/model/model.ipynb` was patched so `train_test_split` runs before `RandomOverSampler` and `StandardScaler` (the earlier `100%` ExtraTrees test score resulted from pre-split oversampling). Pre-trained `.pkl` artifacts served by `CODE/app.py` include `ExtraTrees`, `CatBoost`, and `Stacking`.
 
 ---
 

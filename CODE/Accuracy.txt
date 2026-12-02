@@ -1,13 +1,17 @@
 Smartphone Addiction Prediction Using Machine Learning
 *******************************************************
-Algorithm / Model Used: Stacking Classifier Model
-Accuracy Train Score:100% and Test Score: 94%.
-*******************************************************
-Algorithm / Model Used: CatBoost Classifier
-Accuracy Train Score: 99.84% and Test Score: 96.12%.
-*******************************************************
-Algorithm / Model Used: ExtraTrees Classifier
-Accuracy Train Score: 99.84% and Test Score: 100%.
-*******************************************************
+Leak-Free Evaluation (501 records, 18 features, stratified 80/20 split;
+train_test_split performed BEFORE RandomOverSampler & StandardScaler):
 
+ExtraTrees (Balanced 80/20)   : Test Accuracy = 83.17% | F1 = 73.85% | ROC-AUC = 0.928
+RandomForest (Balanced 80/20) : Test Accuracy = 83.17% | F1 = 74.63% | ROC-AUC = 0.935
+GradientBoosting (Bal 80/20)  : Test Accuracy = 85.15% | F1 = 78.87% | ROC-AUC = 0.936
 
+5-Fold Stratified Cross-Validation (Raw Imbalanced Split):
+ExtraTrees   : Mean Accuracy = 80.82% +/- 4.57% | Mean F1 = 73.16%
+RandomForest : Mean Accuracy = 80.83% +/- 4.01% | Mean F1 = 73.34%
+*******************************************************
+Note: Pre-trained .pkl artifacts in CODE/model/ (ExtraTrees, CatBoost, Stacking)
+reflect the original notebook training run prior to fixing train/test oversampling
+leakage in CODE/model/model.ipynb. Run `python CODE/eval_clean.py` to reproduce
+the leak-free metrics above.

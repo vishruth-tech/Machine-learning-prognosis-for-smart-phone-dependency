@@ -1,5 +1,7 @@
 # 📱 Machine Learning Prognosis for Smartphone Dependency
 
+> 🌐 **Live Demo:** [machine-learning-prognosis-for-smart.onrender.com](https://machine-learning-prognosis-for-smart.onrender.com) *(Demo Login: `admin` / `admin`; free tier may take ~30–50s to wake on first load)*
+
 A machine learning web application that predicts a user's level of **smartphone addiction/dependency** based on their behavioral patterns. Built with Flask and powered by three ensemble ML models.
 
 ---
